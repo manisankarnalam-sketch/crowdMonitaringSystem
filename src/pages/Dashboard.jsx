@@ -394,8 +394,8 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="h-[310px] w-full flex-1">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-[320px] w-full min-w-0">
+            <ResponsiveContainer width="100%" height={320}>
               <LineChart
                 data={history}
                 margin={{ top: 8, right: 12, left: -12, bottom: 4 }}

@@ -2,10 +2,10 @@ import React from 'react';
 import { getStatusMeta } from '../utils/density';
 
 const ZONE_RECTS = {
-  entrance: { x: 28, y: 112, w: 148, h: 116, labelY: 144 },
-  'main-hall': { x: 226, y: 58, w: 288, h: 162, labelY: 102 },
-  'food-court': { x: 266, y: 260, w: 248, h: 98, labelY: 292 },
-  exit: { x: 564, y: 112, w: 148, h: 116, labelY: 144 },
+  entrance: { x: 28, y: 112, w: 148, h: 124, labelY: 162 },
+  'main-hall': { x: 226, y: 58, w: 288, h: 164, labelY: 110 },
+  'food-court': { x: 266, y: 260, w: 248, h: 98, labelY: 294 },
+  exit: { x: 564, y: 112, w: 148, h: 124, labelY: 162 },
 };
 
 export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
@@ -18,7 +18,7 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
     <div className="space-y-3">
       <div className="overflow-hidden rounded-xl border border-slate-800/90 bg-[#050914] p-2 sm:p-3">
         <svg
-          viewBox="0 0 740 390"
+          viewBox="0 0 740 422"
           className="h-auto w-full select-none"
           role="img"
           aria-label="Interactive venue crowd density map showing Entrance, Main Hall, Food Court, and Exit zones"
@@ -55,7 +55,7 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
             x="10"
             y="10"
             width="720"
-            height="370"
+            height="402"
             rx="16"
             fill="url(#blueprint-grid)"
             stroke="rgba(56, 189, 248, 0.25)"
@@ -226,7 +226,7 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
                 {/* Zone Name */}
                 <text
                   x={cx}
-                  y={isCompact ? rect.y + 44 : rect.labelY + 4}
+                  y={isCompact ? rect.y + 44 : rect.labelY}
                   textAnchor="middle"
                   fill="#f8fafc"
                   fontSize={id === 'main-hall' ? '18' : '15'}
@@ -239,7 +239,7 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
                 {/* Density readout */}
                 <text
                   x={cx}
-                  y={isCompact ? rect.y + 69 : rect.labelY + 34}
+                  y={isCompact ? rect.y + 69 : rect.labelY + 30}
                   textAnchor="middle"
                   fill={meta.strokeHex}
                   fontSize={id === 'main-hall' ? '26' : '22'}
@@ -252,7 +252,7 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
                 {/* People count / capacity */}
                 <text
                   x={cx}
-                  y={isCompact ? rect.y + 87 : rect.labelY + 56}
+                  y={isCompact ? rect.y + 87 : rect.labelY + 51}
                   textAnchor="middle"
                   fill="#cbd5e1"
                   fontSize="11.5"
@@ -264,18 +264,18 @@ export function VenueMap({ zones, selectedZoneId, onSelectZone }) {
             );
           })}
 
-          {/* Legend */}
-          <g transform="translate(28, 344)">
+          {/* Legend — neatly below Food Court */}
+          <g transform="translate(28, 378)">
             <circle cx="8" cy="8" r="5" fill="#10b981" />
-            <text x="20" y="12" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
+            <text x="20" y="12" fill="#94a3b8" fontSize="11.5" fontFamily="Inter, sans-serif">
               Safe (&lt;60%)
             </text>
-            <circle cx="112" cy="8" r="5" fill="#f59e0b" />
-            <text x="124" y="12" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
+            <circle cx="118" cy="8" r="5" fill="#f59e0b" />
+            <text x="130" y="12" fill="#94a3b8" fontSize="11.5" fontFamily="Inter, sans-serif">
               Moderate (60–85%)
             </text>
-            <circle cx="256" cy="8" r="5" fill="#f43f5e" />
-            <text x="268" y="12" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
+            <circle cx="272" cy="8" r="5" fill="#f43f5e" />
+            <text x="284" y="12" fill="#94a3b8" fontSize="11.5" fontFamily="Inter, sans-serif">
               Overcrowded (&gt;85%)
             </text>
           </g>

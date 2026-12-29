@@ -14,7 +14,7 @@ import { clamp } from '../utils/density';
 export default function Settings() {
   const { zones, settings, updateSettings, resetSettings } = useCrowd();
   const [draft, setDraft] = useState(() => structuredClone(settings));
-  const [savedNotice, setSavedNotice] = useState(false);
+  const [savedNotice, setSavedNotice] = useState('');
 
   useEffect(() => {
     setDraft(structuredClone(settings));
@@ -47,20 +47,20 @@ export default function Settings() {
         },
       };
     });
-    setSavedNotice(false);
+    setSavedNotice('');
   };
 
   const handleSave = (e) => {
     e.preventDefault();
     updateSettings(draft);
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 2600);
+    setSavedNotice('Settings saved and applied live to all zones.');
+    setTimeout(() => setSavedNotice(''), 5000);
   };
 
   const handleReset = () => {
     resetSettings();
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 2600);
+    setSavedNotice('Default capacities and thresholds restored.');
+    setTimeout(() => setSavedNotice(''), 5000);
   };
 
   return (
@@ -95,11 +95,15 @@ export default function Settings() {
         </div>
       </div>
 
-      {/* Saved Confirmation */}
+      {/* Saved Confirmation Banner */}
       {savedNotice && (
-        <div className="animate-slide-in-up flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-          Settings saved and applied live to all zones.
+        <div
+          role="status"
+          aria-live="polite"
+          className="animate-slide-in-up flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-200"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          {savedNotice}
         </div>
       )}
 
@@ -258,7 +262,7 @@ export default function Settings() {
                 checked={draft.soundEnabled}
                 onChange={(e) => {
                   setDraft((prev) => ({ ...prev, soundEnabled: e.target.checked }));
-                  setSavedNotice(false);
+                  setSavedNotice('');
                 }}
                 className="peer sr-only"
               />
@@ -304,7 +308,7 @@ export default function Settings() {
                   ...prev,
                   simulationIntervalMs: Number(e.target.value),
                 }));
-                setSavedNotice(false);
+                setSavedNotice('');
               }}
               className="w-full accent-cyan-400"
             />

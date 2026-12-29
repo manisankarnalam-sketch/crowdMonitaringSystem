@@ -210,22 +210,23 @@ export function generateInitialHistory(zones, intervalMs = 3000, points = 16) {
  */
 export function simulateNextCount(zone) {
   const ratio = zone.count / Math.max(1, zone.capacity);
-  // Subtle mean-reversion keeps crowds dynamic without getting stuck at 0 or maxed out
-  let drift = (Math.random() - 0.48) * zone.capacity * 0.16;
+  // Smooth random walk biased gently around healthy mid-density (40%–78%)
+  // with occasional brief surges so operators see realistic transitions without alert spam.
+  let drift = (Math.random() - 0.5) * zone.capacity * 0.11;
 
-  if (ratio > 0.94) {
-    drift -= zone.capacity * 0.14;
-  } else if (ratio < 0.25) {
-    drift += zone.capacity * 0.12;
+  if (ratio > 0.82) {
+    drift -= zone.capacity * 0.08;
+  } else if (ratio < 0.32) {
+    drift += zone.capacity * 0.08;
   }
 
-  // Rare surge simulation (~4% chance per tick)
-  if (Math.random() < 0.04 && ratio < 0.85) {
-    drift += zone.capacity * 0.22;
+  // Occasional surge simulation (~2% chance per tick)
+  if (Math.random() < 0.02 && ratio < 0.78) {
+    drift += zone.capacity * 0.19;
   }
 
   const next = Math.round(zone.count + drift);
-  return clamp(next, 2, Math.round(zone.capacity * 1.15));
+  return clamp(next, 2, Math.round(zone.capacity * 1.1));
 }
 
 /**
